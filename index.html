@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invite Tracker | Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at top left, #1a1a2e, #16213e, #0f3460);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+        .neon-border {
+            position: relative;
+        }
+        .neon-border::after {
+            content: '';
+            position: absolute;
+            top: -2px; left: -2px; right: -2px; bottom: -2px;
+            background: linear-gradient(45deg, #00f2fe, #4facfe);
+            z-index: -1;
+            border-radius: 26px;
+            opacity: 0.3;
+            filter: blur(10px);
+        }
+        .search-input {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+        .search-input:focus {
+            outline: none;
+            border-color: #00f2fe;
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.2);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="glass neon-border p-8 w-full max-w-md mx-4 text-center">
+        <div class="mb-8">
+            <h1 class="text-3xl font-extrabold tracking-tighter bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-blue-500">
+                INVITE CHECKER
+            </h1>
+            <p class="text-gray-400 text-sm mt-2">Unesite korisničko ime da proverite statistiku</p>
+        </div>
+
+        <div class="relative mb-8">
+            <input type="text" id="usernameInput" placeholder="Korisničko ime..." 
+                class="search-input w-full py-4 px-6 rounded-xl text-white placeholder-gray-500">
+            <button onclick="checkInvites()" class="mt-4 w-full bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 py-3 rounded-xl font-semibold transition-all transform hover:scale-[1.02] active:scale-95">
+                Pretraži
+            </button>
+        </div>
+
+        <div id="resultArea" class="hidden animate-fade-in">
+            <div class="h-[1px] w-full bg-white/10 mb-6"></div>
+            
+            <div class="grid grid-cols-2 gap-4">
+                <div class="bg-white/5 p-4 rounded-2xl border border-white/5">
+                    <p class="text-gray-400 text-xs uppercase tracking-widest">Invites</p>
+                    <p id="inviteCount" class="text-2xl font-bold text-cyan-400">0</p>
+                </div>
+                <div class="bg-white/5 p-4 rounded-2xl border border-white/5">
+                    <p class="text-gray-400 text-xs uppercase tracking-widest">Rank</p>
+                    <p id="userRank" class="text-2xl font-bold text-blue-400">#1</p>
+                </div>
+            </div>
+
+            <div class="mt-4 bg-white/5 p-4 rounded-2xl border border-white/5 text-left">
+                <p class="text-gray-400 text-xs mb-2 uppercase tracking-widest text-center">Zadnji pozvan</p>
+                <p id="lastInvited" class="text-center font-medium text-gray-200">—</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function checkInvites() {
+            const user = document.getElementById('usernameInput').value;
+            const resultArea = document.getElementById('resultArea');
+            
+            if(user.length < 3) {
+                alert("Unesite validno ime!");
+                return;
+            }
+
+            // Ovde ćemo kasnije povezati bazu, sada simuliramo rad:
+            resultArea.classList.remove('hidden');
+            document.getElementById('inviteCount').innerText = Math.floor(Math.random() * 50);
+            document.getElementById('userRank').innerText = "Gold";
+            document.getElementById('lastInvited').innerText = "Korisnik_" + Math.floor(Math.random() * 100);
+        }
+    </script>
+</body>
+</html>
